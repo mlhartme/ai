@@ -46,4 +46,25 @@
     <url>https://github.com/mlhartme/ai</url>
     <tag>HEAD</tag>
   </scm>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>net.oneandone.maven.plugins</groupId>
+        <artifactId>launchable</artifactId>
+        <version>2.0.0</version>
+        <configuration>
+          <name>ai</name>
+          <main>de.schmizzolin.ai.Main</main>
+        </configuration>
+        <executions>
+          <execution>
+            <goals>
+              <goal>generate</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
 </project>
