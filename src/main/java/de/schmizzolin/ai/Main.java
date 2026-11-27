@@ -39,7 +39,7 @@ public final class Main {
         }, "audio-capture");
         capture.start();
 
-        System.out.println("Aufnahme läuft. Zum Beenden Enter drücken.");
+        System.out.println("Now recording ... press enter to stop.");
         try {
             System.in.read();
         } finally {
