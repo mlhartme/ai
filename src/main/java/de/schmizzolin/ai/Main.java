@@ -18,8 +18,9 @@ public final class Main {
             audio = recorder.stop();
         }
 
-        String transcript = Wisper.create().transcribe(audio);
-        String response = new OpenAiResponder().respond(transcript);
-        System.out.println(response);
+        String question = Wisper.create().transcribe(audio);
+        System.out.println("question: " + question);
+        String answer = new Chatty().ask(question);
+        System.out.println(answer);
     }
 }

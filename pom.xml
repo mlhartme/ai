@@ -14,9 +14,14 @@
 
   <dependencies>
     <dependency>
-      <groupId>com.openai</groupId>
-      <artifactId>openai-java</artifactId>
-      <version>4.114.0</version>
+      <groupId>dev.langchain4j</groupId>
+      <artifactId>langchain4j-open-ai</artifactId>
+      <version>1.24.1</version>
+    </dependency>
+    <dependency>
+      <groupId>dev.langchain4j</groupId>
+      <artifactId>langchain4j-ollama</artifactId>
+      <version>1.24.1</version>
     </dependency>
     <dependency>
       <groupId>io.github.givimad</groupId>
