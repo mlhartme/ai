@@ -50,6 +50,7 @@
         <configuration>
           <name>ai</name>
           <main>de.schmizzolin.ai.Main</main>
+          <options>--enable-native-access=ALL-UNNAMED</options>
         </configuration>
         <executions>
           <execution>
