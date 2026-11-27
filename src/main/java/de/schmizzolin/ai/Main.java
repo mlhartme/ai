@@ -9,6 +9,7 @@ import javax.sound.sampled.DataLine;
 import javax.sound.sampled.TargetDataLine;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -49,9 +50,16 @@ public final class Main {
 
         float[] samples = toFloatSamples(recording.toByteArray());
         Path model = getModelPath();
-        WhisperJNI.loadLibrary();
-        WhisperJNI whisper = new WhisperJNI();
-
+        try (PrintWriter whisperLog = new PrintWriter(Files.newBufferedWriter(Path.of("whisper.log")))) {
+            WhisperJNI.LibraryLogger logger = text -> {
+                synchronized (whisperLog) {
+                    whisperLog.print(text);
+                    whisperLog.flush();
+                }
+            };
+            WhisperJNI.loadLibrary(logger);
+            WhisperJNI.setLibraryLogger(logger);
+            WhisperJNI whisper = new WhisperJNI();
             var context = whisper.init(model);
             try {
                 WhisperFullParams params = new WhisperFullParams();
@@ -70,7 +78,9 @@ public final class Main {
                 System.out.println(transcript.toString().trim());
             } finally {
                 context.close();
+                WhisperJNI.setLibraryLogger(null);
             }
+        }
     }
 
     private static float[] toFloatSamples(byte[] audio) {
