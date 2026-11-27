@@ -13,6 +13,11 @@
   <version>1.0.0-SNAPSHOT</version>
 
   <dependencies>
+    <dependency>
+      <groupId>io.github.givimad</groupId>
+      <artifactId>whisper-jni</artifactId>
+      <version>1.7.1</version>
+    </dependency>
   </dependencies>
 
   <developers>
