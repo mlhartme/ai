@@ -19,6 +19,7 @@ public final class Main {
         }
 
         String transcript = Wisper.create().transcribe(audio);
-        System.out.println(transcript);
+        String response = new OpenAiResponder().respond(transcript);
+        System.out.println(response);
     }
 }
