@@ -6,28 +6,31 @@ import javax.sound.sampled.DataLine;
 import javax.sound.sampled.TargetDataLine;
 import java.io.ByteArrayOutputStream;
 
-final class AudioRecorder {
+public class Recorder {
     private static final int SAMPLE_RATE = 16_000;
     private static final AudioFormat FORMAT = new AudioFormat(SAMPLE_RATE, 16, 1, true, false);
 
-    float[] record() throws Exception {
-        TargetDataLine line = (TargetDataLine) AudioSystem.getLine(new DataLine.Info(TargetDataLine.class, FORMAT));
+    private TargetDataLine line;
+    private ByteArrayOutputStream audio;
+    private Thread captureThread;
+
+    public Recorder() throws Exception {
+        line = (TargetDataLine) AudioSystem.getLine(new DataLine.Info(TargetDataLine.class, FORMAT));
+        audio = new ByteArrayOutputStream();
+        captureThread = new Thread(() -> capture(line, audio), "audio-capture");
+    }
+
+    public void start() throws Exception {
         line.open(FORMAT);
         line.start();
+        captureThread = new Thread(() -> capture(line, audio), "audio-capture");
+        captureThread.start();
+    }
 
-        ByteArrayOutputStream audio = new ByteArrayOutputStream();
-        Thread capture = new Thread(() -> capture(line, audio), "audio-capture");
-        capture.start();
-
-        System.out.println("Now recording ... press enter to stop.");
-        try {
-            System.in.read();
-        } finally {
-            line.stop();
-            line.close();
-        }
-        capture.join();
-
+    public float[] stop() throws InterruptedException {
+        line.stop();
+        line.close();
+        captureThread.join();
         return toFloatSamples(audio.toByteArray());
     }
 

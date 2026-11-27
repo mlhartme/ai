@@ -8,8 +8,17 @@ public final class Main {
         System.out.println("Press return to start recording.");
         System.in.read();
 
-        float[] audio = new AudioRecorder().record();
-        String transcript = new WhisperTranscriber(WhisperModel.path()).transcribe(audio);
+        Recorder recorder = new Recorder();
+        recorder.start();
+        System.out.println("Now recording ... press enter to stop.");
+        float[] audio;
+        try {
+            System.in.read();
+        } finally {
+            audio = recorder.stop();
+        }
+
+        String transcript = Wisper.create().transcribe(audio);
         System.out.println(transcript);
     }
 }

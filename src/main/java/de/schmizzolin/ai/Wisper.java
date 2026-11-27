@@ -9,12 +9,16 @@ import java.io.PrintWriter;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-final class WhisperTranscriber {
+public class Wisper {
     private static final Path LOG_FILE = Path.of("whisper.log");
 
     private final Path model;
 
-    WhisperTranscriber(Path model) {
+    public static Wisper create() throws IOException {
+        return new Wisper(WhisperModel.path());
+    }
+
+    Wisper(Path model) {
         this.model = model;
     }
 
