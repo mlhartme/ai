@@ -1,9 +1,14 @@
 package de.schmizzolin.ai;
 
+import com.github.difflib.DiffUtils;
+import com.github.difflib.UnifiedDiffUtils;
+import com.github.difflib.patch.Patch;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 
 public final class Main {
     private Main() {
@@ -57,24 +62,12 @@ public final class Main {
     }
 
     private static void printDiff(String before, String after) {
-        String[] beforeLines = before.lines().toArray(String[]::new);
-        String[] afterLines = after.lines().toArray(String[]::new);
-        System.out.println("--- brain.md (vorher)");
-        System.out.println("+++ brain.md (nachher)");
-        System.out.println("@@ -" + (beforeLines.length == 0 ? 0 : 1) + "," + beforeLines.length
-                + " +" + (afterLines.length == 0 ? 0 : 1) + "," + afterLines.length + " @@");
-        for (String line : beforeLines) {
-            System.out.println("-" + line);
-        }
-        if (!before.isEmpty() && !before.endsWith("\n")) {
-            System.out.println("\\ No newline at end of file (vorher)");
-        }
-        for (String line : afterLines) {
-            System.out.println("+" + line);
-        }
-        if (!after.isEmpty() && !after.endsWith("\n")) {
-            System.out.println("\\ No newline at end of file (nachher)");
-        }
+        List<String> beforeLines = before.lines().toList();
+        List<String> afterLines = after.lines().toList();
+        Patch<String> patch = DiffUtils.diff(beforeLines, afterLines,
+                (left, right) -> left.replaceAll("\\s+", "").equals(right.replaceAll("\\s+", "")));
+        UnifiedDiffUtils.generateUnifiedDiff("brain.md (vorher)", "brain.md (nachher)",
+                beforeLines, patch, 3).forEach(System.out::println);
     }
 
     public static String record() throws Exception {
